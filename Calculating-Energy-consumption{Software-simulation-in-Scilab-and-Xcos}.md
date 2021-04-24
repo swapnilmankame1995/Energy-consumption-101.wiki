@@ -309,23 +309,25 @@ By integrating the total power over time (for the whole duration of the cycle), 
 
 All the equations above will be used in the Xcos block diagram in order to calculate the energy consumption of the vehicle over the drive cycle.
 
-## Vehicle parameters (input data).
+## Lets begin by Entering the Vehicle parameters (input data).
 
 Below is the script that will be implemented In **scinotes** Similar to the previous chapter, where we inserted the script to import the excel file
 
 ```
-vehMassKerb = 110 ; // [kg][Kerb weight]
-vehMassDriver = 80; // [kg] [Driver weight]
-vehMassfm = 1.05; // [-]
-vehMass = vehMassKerb * vehMassfm + vehMassDriver; // [kg] [total weight]
-vehg = 9.81; // [m/s^2] [acel due to gravity]
-vehcd = 0.52; // [-] [coefficient of drag]
-vehfa = 0.46; // [m^2] [vehicle frontal area]
-vehro = 1.202; // [kg/m^3] [Air density]
-roadSlope = 0; // [rad] [Road gradient]
-roadCrr = 0.023; // [-] [Frictional force]
+vehMassKerb = 110 ; // [kg]
+vehMassDriver = 80; // [kg]
+vehMassfm = 1.05; 
+vehMass = vehMassKerb * vehMassfm + vehMassDriver; // [kg] 
+vehg = 9.81; // [m/s^2]
+vehcd = 0.52; 
+vehfa = 0.46; // [m^2]
+vehro = 1.202; // [kg/m^3]
+roadSlope = 0; // [rad]
+roadCrr = 0.02; 
 ```
 
+
+![vehicle parameters.jpg](https://www.pupilfirst.school/markdown_attachments/3233/2sdo_eZVA1ZPngAjMprXLQ)
 
 **Once pasted, Click on save and execute. via the execute tab above,**
 
@@ -344,7 +346,7 @@ Here,
 ---
 ## Now To simulate it in XCOS
 
-Xcos provides a modular approach for complex system modelling, using a block diagram editor. Xcos models are compiled and simulated in a single run. 
+Xcos provides a modular approach for complex system modeling, using a block diagram editor. Xcos models are compiled and simulated in a single run. 
 
 **Make sure you have Scilab open**
 
@@ -372,21 +374,13 @@ The Palette browser has two panes. The left pane contains the list of available 
 
 ![Xcos-new-model-file.jpg](https://demo.pflms.com/markdown_attachments/1795/tur-g5QpFbppPgAJRsJWdg)*2. Xcos editing window*
 
-The editing window is the Xcos workspace for developing new models (diagrams). In order to add blocks in the diagram, select the block from the palette browser and drag & drop it in the editing window. 
+The editing window is the Xcos workspace for developing new models (diagrams). In order to add blocks in the diagram, select the block from the palette browser and drag & drop in the editing window. 
 
-You can also add a block to the diagram by right-clicking the block in the library and Add to -> “name of the diagram“.
+You can also add block to the diagram by right-clicking the block in the library and Add to -> “name of the diagram“.
 
 ----
 
-Now that you know how to open the editor! I request you to play around and Build the block diagram given below by dragging and dropping all the blocks from the palette.
-
-If you have any problems, make sure to ask
-
-
-
-![Range Estimation - Fixed.png](https://demo.pflms.com/markdown_attachments/1845/PoC_ZkuZ9NiGgASRptWFAw)
-
-
+Now that you know the how to open the editor! i request you to play around and Build the block diagram given below by dragging and dropping all the blocks from the palette.
 
 >Here is a PDF tutorial Explaining how to get yourself familiar with Xcos - [Download Pdf](https://demo.pflms.com/markdown_attachments/1799/hZD5Ts_9vW009i5TZQ7zxg)
 >
@@ -401,13 +395,13 @@ After you have Built the Block diagram! you will need to change some settings.
 
 ![setup.jpg](https://demo.pflms.com/markdown_attachments/1800/sA0wddyBX3vnVaJaB9TieQ)
 
-The Xcos block diagram model is run for 1800 s, which is to total duration of the WLTC drive cycle. 
+* The Xcos block diagram model is run for 1800 s, which is to total duration of the WLTC drive cycle. 
 
-A Clock block is used to generate a time step of 1 s. This time step is set because the input data (WLTC speed profile) is sampled at 1 s. 
+* A Clock block is used to generate a time step of 1 s. This time step is set because the input data (WLTC speed profile) is sampled at 1 s. 
 
-The Xcos block diagram model is run for 1800 s, which is to total duration of the WLTC drive cycle. A Clock block is used to generate a time step of 1 s. This time step is set because the input data (WLTC speed profile) is sampled at 1 s. The speed profile is read with a From workspace block. 
+* The Xcos block diagram model is run for 1800 s, which is to total duration of the WLTC drive cycle. A Clock block is used to generate a time step of 1 s. This time step is set because the input data (WLTC speed profile) is sampled at 1 s. The speed profile is read with a From workspace block. 
 
-We have already uploaded the speed profile in the previous chapter. basically uploading the excel sheet into a structure variable called **WLTC** containing the speed values and time (e.g. WLTC.time and WLTC.values
+* We have already uploaded the speed profile in the previous chapter. basically uploading the excel sheet into a structure variable called **WLTC** containing the speed values and time (e.g. WLTC.time and WLTC.values
 
 
 Since the sample time is 1 s, which means Δt = 1, the vehicle acceleration will be calculated as the difference between the current speed value and the previous speed value. In the WLTC driving cycle, the road slope is considered 0 rad, therefore will not have any influence on the energy consumption.
@@ -416,7 +410,7 @@ Depending on the sign of the total power, we can distinguish between the acceler
 
 #### From the Block diagram above
 
-By dividing the last calculated value of the total energy **(2622.67 Wh)** to the total length of the **WLTC drive cycle (23.266 km)**, we get the average energy consumption of the vehicle, **~33 Wh/km.**
+By dividing the last calculated value of the Average energy needed for propulsion of the vehicle **(737.95 Wh)** to the total length of the **WLTC drive cycle (23.266 km)**, we get the average energy consumption of the vehicle, **31.7 Wh/km.**
 
 ### Data post-processing
 Using a Scilab script we can plot the drive cycle simulation result. In this particular case we are going to plot only the acceleration, braking and total energy.
@@ -439,3 +433,47 @@ Running the above script will generate the following plot.
 The same model can be used for any other vehicle, the only change needed being the input parameters update. Also, the simulation can be run for different drive cycles, like FTP or NEDC or for custom cycles which can include also a road gradient.
 
 ### Once we complete the simulation! we can get the average energy consumption! based on this we will be selecting a battery for our vehicle.
+
+
+>The Average energy needed for propulsion of the vehicle over WLTC drive cycle is **31.7 Wh/km.** *This value will be used to calculate the total energy required to design the high voltage battery.*
+
+
+
+![block diagram.jpg](https://www.pupilfirst.school/markdown_attachments/3234/FIm5zt4tZaYBn4bMAeOqUQ)
+
+Now that we have calculated our average energy needed for propulsion of the vehicle with respect to a WLTC Drive cycle, we can take that data and move on to selecting a battery to accommodate the energy consumption,
+
+The battery parameters have a significant influence on other components and attributes of the vehicle, like:
+
+- Maximum traction motor torque
+- Maximum regeneration brake torque
+- Vehicle range
+- Vehicle total weight
+- Vehicle price
+
+**Pretty much all major aspects of a pure electric vehicle (EV) depend on the parameters of the battery.**
+
+Before we move on to selecting our battery, we need to calculate All the secondary appliances in a vehicle that will require power as well,
+
+Because on top of the energy needed for propulsion **i.e Ep= 31.7 Wh/km calculated in the previous chapter,** the battery must supply the energy for the vehicle’s auxiliary devices Eaux [Wh/km], like 12 V electrical systemetc. Also, we have to consider the efficiency of the powertrain ηp [-] during the conversion from electrical energy to mechanical energy.
+
+![CodeCogsEqn (19).png](https://demo.pflms.com/markdown_attachments/1809/ZFN6zbtzgahEYD9rYWPOxw)*(1)*
+
+The prolonged electrical loads (headlights, multimedia, etc.) and intermittent loads (brake lights, horns, etc.) use on average **40 W** of electrical power. 
+
+The duration of the WLTC cycle is 1800 s (0.5 h), which gives energy of 20 Wh for the auxiliary loads. 
+
+If we divide it to the length of the WLTC driving cycle (23.266 km), we get an average energy consumption for the auxiliary loads E-aux of 0.86 Wh/km.
+
+Even if Wh/km is not really energy but factorized energy, since it’s divided per unit of distance (km), for simplicity, we are going to refer to it as average energy.
+
+The direct current (DC) supplied by the battery is converted into alternated current (AC) by the inverter. This conversion is taking place with an associated loss. Also, the electric motor and driveline have some losses which we need to consider. For this exercise, we are going to use an average efficiency ηp of 0.9 from the battery to the wheel.
+
+**Replacing the values with **Ep = 31.7 and Eaux = 0.8** in (1) gives the average energy consumption**
+
+
+
+
+![average energy consumed.png](https://www.pupilfirst.school/markdown_attachments/3235/CbnWYI_kw4amc5axkKK_1A)
+
+The battery pack will be designed for average energy consumption of **35.75 Wh/km.**
