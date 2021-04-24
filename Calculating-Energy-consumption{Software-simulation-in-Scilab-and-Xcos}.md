@@ -314,19 +314,18 @@ All the equations above will be used in the Xcos block diagram in order to calcu
 Below is the script that will be implemented In **scinotes** Similar to the previous chapter, where we inserted the script to import the excel file
 
 ```
-vehMassKerb = 1908 ; // [kg]
-vehMassDriver = 80; // [kg]
+vehMassKerb = 110 ; // [kg][Kerb weight]
+vehMassDriver = 80; // [kg] [Driver weight]
 vehMassfm = 1.05; // [-]
-vehMass = vehMassKerb * vehMassfm + vehMassDriver; // [kg]
-vehg = 9.81; // [m/s^2]
-vehcd = 0.36; // [-]
-vehfa = 2.42; // [m^2]
-vehro = 1.202; // [kg/m^3]
-roadSlope = 0; // [rad]
-roadCrr = 0.011; // [-]
+vehMass = vehMassKerb * vehMassfm + vehMassDriver; // [kg] [total weight]
+vehg = 9.81; // [m/s^2] [acel due to gravity]
+vehcd = 0.52; // [-] [coefficient of drag]
+vehfa = 0.46; // [m^2] [vehicle frontal area]
+vehro = 1.202; // [kg/m^3] [Air density]
+roadSlope = 0; // [rad] [Road gradient]
+roadCrr = 0.023; // [-] [Frictional force]
 ```
 
-![scinotesparameters.jpg](https://demo.pflms.com/markdown_attachments/1792/5cQJDNGOlJnMelUGWOcg5A)
 
 **Once pasted, Click on save and execute. via the execute tab above,**
 
@@ -345,7 +344,7 @@ Here,
 ---
 ## Now To simulate it in XCOS
 
-Xcos provides a modular approach for complex system modeling, using a block diagram editor. Xcos models are compiled and simulated in a single run. 
+Xcos provides a modular approach for complex system modelling, using a block diagram editor. Xcos models are compiled and simulated in a single run. 
 
 **Make sure you have Scilab open**
 
@@ -368,18 +367,18 @@ When Xcos is launched, two windows are opened by default:
 
 ![Xcos-Palette-Browser-Libraries-and-Blocks-227x300.jpg](https://demo.pflms.com/markdown_attachments/1794/xceEUJXKY7Ysi0Zp3wagRQ)*1. Pallete browser*
 
-he Palette browser has two panes. The left pane contains the list of available predefined palettes (libraries). The right pane contains the available blocks for each palette. By clicking another palette in the left pane, a new set of blocks will appear on the right pane.
+The Palette browser has two panes. The left pane contains the list of available predefined palettes (libraries). The right pane contains the available blocks for each palette. By clicking another palette in the left pane, a new set of blocks will appear on the right pane.
 
 
 ![Xcos-new-model-file.jpg](https://demo.pflms.com/markdown_attachments/1795/tur-g5QpFbppPgAJRsJWdg)*2. Xcos editing window*
 
-The editing window is the Xcos workspace for developing new models (diagrams). In order to add blocks in the diagram, select the block from the palette browser and drag & drop in the editing window. 
+The editing window is the Xcos workspace for developing new models (diagrams). In order to add blocks in the diagram, select the block from the palette browser and drag & drop it in the editing window. 
 
-You can also add block to the diagram by right-clicking the block in the library and Add to -> “name of the diagram“.
+You can also add a block to the diagram by right-clicking the block in the library and Add to -> “name of the diagram“.
 
 ----
 
-Now that you know the how to open the editor! i request you to play around and Build the block diagram given below by dragging and dropping all the blocks from the palette.
+Now that you know how to open the editor! I request you to play around and Build the block diagram given below by dragging and dropping all the blocks from the palette.
 
 If you have any problems, make sure to ask
 
@@ -417,7 +416,7 @@ Depending on the sign of the total power, we can distinguish between the acceler
 
 #### From the Block diagram above
 
-By dividing the last calculated value of the total energy **(2622.67 Wh)** to the total length of the **WLTC drive cycle (23.266 km)**, we get the average energy consumption of the vehicle, **112.7 Wh/km.**
+By dividing the last calculated value of the total energy **(2622.67 Wh)** to the total length of the **WLTC drive cycle (23.266 km)**, we get the average energy consumption of the vehicle, **~33 Wh/km.**
 
 ### Data post-processing
 Using a Scilab script we can plot the drive cycle simulation result. In this particular case we are going to plot only the acceleration, braking and total energy.
